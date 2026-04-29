@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style3.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">⌨️</div>
+      <div class="logo-text">
+        <span class="logo-title">Typing Speed Test</span>
+        <span class="logo-sub">Type as fast as you can in 60 seconds</span>
+      </div>
+    </div>
+    <div class="personal-best">
+      <span class="trophy">🏆</span>
+      <span>Personal best: <strong id="personal-best-display">0 WPM</strong></span>
+    </div>
+  </header>
+
+  <!-- MAIN AREA -->
+  <main id="app">
+
+    <!-- TEST SCREEN -->
+    <div id="test-screen">
+
+      <!-- STATS BAR -->
+      <div class="stats-bar">
+        <div class="stat">WPM: <strong id="wpm-display">0</strong></div>
+        <div class="divider">|</div>
+        <div class="stat">Accuracy: <strong id="accuracy-display">100%</strong></div>
+        <div class="divider">|</div>
+        <div class="stat">Time: <strong id="time-display" class="time-yellow">0:60</strong></div>
+
+        <div class="controls">
+          <div class="control-group">
+            <span class="control-label">Difficulty:</span>
+            <!-- Desktop difficulty buttons -->
+            <div class="btn-group desktop-only" id="difficulty-group">
+              <button class="toggle-btn" data-value="easy">Easy</button>
+              <button class="toggle-btn" data-value="medium">Medium</button>
+              <button class="toggle-btn active" data-value="hard">Hard</button>
+            </div>
+            <!-- Mobile difficulty dropdown -->
+            <div class="mobile-only">
+              <div class="dropdown" id="difficulty-dropdown">
+                <button class="dropdown-btn" id="difficulty-btn">Hard <span class="arrow">▾</span></button>
+                <div class="dropdown-menu" id="difficulty-menu">
+                  <label><input type="radio" name="difficulty" value="easy" /> Easy</label>
+                  <label><input type="radio" name="difficulty" value="medium" /> Medium</label>
+                  <label><input type="radio" name="difficulty" value="hard" checked /> Hard</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Mode:</span>
+            <!-- Desktop mode buttons -->
+            <div class="btn-group desktop-only" id="mode-group">
+              <button class="toggle-btn active" data-value="timed">Timed (60s)</button>
+              <button class="toggle-btn" data-value="passage">Passage</button>
+            </div>
+            <!-- Mobile mode dropdown -->
+            <div class="mobile-only">
+              <div class="dropdown" id="mode-dropdown">
+                <button class="dropdown-btn" id="mode-btn">Timed (60s) <span class="arrow">▾</span></button>
+                <div class="dropdown-menu" id="mode-menu">
+                  <label><input type="radio" name="mode" value="timed" checked /> Timed (60s)</label>
+                  <label><input type="radio" name="mode" value="passage" /> Passage</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <!-- TYPING AREA -->
+      <div class="typing-area" id="typing-area">
+        <div class="text-display" id="text-display"></div>
+
+        <!-- Start overlay -->
+        <div class="start-overlay" id="start-overlay">
+          <button class="start-btn" id="start-btn">Start Typing Test</button>
+          <p class="start-hint">Or click the text and start typing</p>
+        </div>
+
+        <!-- Hidden input to capture keystrokes -->
+        <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      </div>
+
+      <div class="divider-line"></div>
+
+      <!-- Restart button (shown during test) -->
+      <div class="restart-bar" id="restart-bar" style="display:none;">
+        <button class="restart-btn" id="restart-btn">Restart Test ↺</button>
+      </div>
+
+    </div><!-- end #test-screen -->
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen" style="display:none;">
+      <div class="results-decorations">
+        <span class="deco-star pink" id="deco-star-pink">✳</span>
+        <span class="deco-star yellow" id="deco-star-yellow">✦</span>
+      </div>
+
+      <div class="results-icon" id="results-icon">
+        <div class="check-circle">
+          <div class="check-inner">✓</div>
+        </div>
+      </div>
+
+      <h2 class="results-title" id="results-title">Test Complete!</h2>
+      <p class="results-subtitle" id="results-subtitle">Solid run. Keep pushing to beat your high score.</p>
+
+      <!-- Desktop: horizontal cards -->
+      <div class="results-cards desktop-only">
+        <div class="result-card">
+          <div class="card-label">WPM:</div>
+          <div class="card-value" id="result-wpm">0</div>
+        </div>
+        <div class="result-card">
+          <div class="card-label">Accuracy:</div>
+          <div class="card-value accuracy-value" id="result-accuracy">0%</div>
+        </div>
+        <div class="result-card">
+          <div class="card-label">Characters</div>
+          <div class="card-value" id="result-chars"><span class="green">0</span>/<span class="red">0</span></div>
+        </div>
+      </div>
+
+      <!-- Mobile: stacked cards -->
+      <div class="results-cards-mobile mobile-only">
+        <div class="result-card-mobile">
+          <div class="card-label">WPM:</div>
+          <div class="card-value" id="result-wpm-m">0</div>
+        </div>
+        <div class="result-card-mobile">
+          <div class="card-label">Accuracy:</div>
+          <div class="card-value accuracy-value" id="result-accuracy-m">0%</div>
+        </div>
+        <div class="result-card-mobile">
+          <div class="card-label">Characters</div>
+          <div class="card-value" id="result-chars-m"><span class="green">0</span>/<span class="red">0</span></div>
+        </div>
+      </div>
+
+      <button class="go-again-btn" id="go-again-btn">Go Again ↺</button>
+
+      <!-- Confetti container (for new personal best) -->
+      <div id="confetti-container" class="confetti-container"></div>
+    </div><!-- end #results-screen -->
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
